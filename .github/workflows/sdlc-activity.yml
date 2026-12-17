@@ -1,0 +1,13 @@
+name: sdlc-activity
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        default: "30"
+      fail:
+        default: "false"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep ${{ inputs.seconds }}; if [ "${{ inputs.fail }}" = "true" ]; then echo "failing on purpose"; exit 1; fi; echo ok
